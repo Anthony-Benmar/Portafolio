@@ -22,7 +22,7 @@ const SCENE_STYLE: CSSProperties = {
   height: "100dvh",
 };
 
-export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
+export default function KeyboardScene({ maxDpr, minDpr }: { maxDpr: number; minDpr: number }) {
   const { isLoading, bypassLoading } = usePreloader();
   const api = useRef<ChibiSceneApi>(null);
   const failed = useRef(false);
@@ -46,7 +46,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     preset: lighting ? scene.document.environment.preset : null,
   }), [scene, shadows, softShadows, ao, bloom, lighting]);
   const dpr = useMemo<[number, number]>(() =>
-    [0.5, Math.min(graphics.dpr, maxDpr)], [maxDpr, graphics.dpr]);
+    [minDpr, Math.min(Math.max(graphics.dpr, minDpr), maxDpr)], [maxDpr, minDpr, graphics.dpr]);
   const visibleLabel = useRef<string | null>(null);
   const heldKeys = useRef<KeyboardKey[]>([]);
   const input = useMemo(() => createKeyInput(scene.keys, scene.columns), [scene]);

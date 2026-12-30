@@ -27,7 +27,7 @@ class SceneErrorBoundary extends React.Component<
   }
 }
 
-function SceneSession({ maxDpr }: { maxDpr: number }) {
+function SceneSession({ maxDpr, minDpr }: { maxDpr: number; minDpr: number }) {
   const status = useSceneStatus();
   const { bypassLoading } = usePreloader();
 
@@ -62,15 +62,15 @@ function SceneSession({ maxDpr }: { maxDpr: number }) {
   if (status === "idle" || status === "failed") return null;
   return (
     <SceneErrorBoundary>
-      <KeyboardScene maxDpr={maxDpr} />
+      <KeyboardScene maxDpr={maxDpr} minDpr={minDpr} />
     </SceneErrorBoundary>
   );
 }
 
 const AnimatedBackground = () => {
-  const { disable3D, maxDpr, ready } = usePerfProfile();
+  const { disable3D, isMobile, maxDpr, ready } = usePerfProfile();
   if (!ready || disable3D) return null;
-  return <SceneSession maxDpr={maxDpr} />;
+  return <SceneSession maxDpr={maxDpr} minDpr={isMobile ? 1.25 : 1} />;
 };
 
 export default AnimatedBackground;
