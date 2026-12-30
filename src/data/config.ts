@@ -28,7 +28,7 @@ const config = {
   author: "Anthony Benmar",
   // hero line; reused as Person.description + llms.txt summary
   tagline: "Full Stack Developer",
-  email: "anthonybenmar_2708@gmail.com",
+  email: "anthonybenmar_2708@outlook.com",
   site: "https://anthony-benmar.vercel.app",
 
   // for github stars button
