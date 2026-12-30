@@ -25,7 +25,6 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
@@ -39,8 +38,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
+        width: 1200,
+        height: 630,
         alt: "Vista previa del portafolio",
       },
     ],

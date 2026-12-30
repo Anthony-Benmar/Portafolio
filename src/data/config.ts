@@ -1,9 +1,9 @@
 const config = {
   title: "Portafolio personal | Full Stack Developer",
   description: {
-    long: "Naresh Khatri, Full Stack Developer. Sus proyectos incluyen StoreKit, unottr, Coding Ducks, Gumbalup, PeakPosts y Kanbi.",
+    long: "Portafolio de Anthony Benmar, Full Stack Developer. Explora sus proyectos y experiencias de desarrollo web.",
     short:
-      "Descubre el portafolio de Naresh, Full Stack Developer que crea experiencias web interactivas y proyectos innovadores.",
+      "Descubre el portafolio de Anthony Benmar, Full Stack Developer y creador de experiencias web interactivas.",
   },
   keywords: [
     "Anthony",
@@ -29,14 +29,14 @@ const config = {
   // hero line; reused as Person.description + llms.txt summary
   tagline: "Full Stack Developer",
   email: "anthonybenmar_2708@gmail.com",
-  site: "https://nareshkhatri.dev",
+  site: "https://anthony-benmar.vercel.app",
 
   // for github stars button
   githubUsername: "naresh-khatri",
   githubRepo: "3d-portfolio",
 
   get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
+    return this.site + "/assets/seo/og-anthony.png";
   },
   portfoliosHere: "https://portfolios.here/naresh-khatri",
   social: {
