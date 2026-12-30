@@ -28,7 +28,10 @@ export const FloatingDock = ({
 }) => {
   return (
     <>
-      <FloatingDockDesktop items={items} className={desktopClassName} />
+      <div className="hidden md:block">
+        <FloatingDockDesktop items={items} className={desktopClassName} />
+      </div>
+      <FloatingDockMobile items={items} className={mobileClassName} />
     </>
   );
 };
@@ -40,43 +43,24 @@ const FloatingDockMobile = ({
   items: { title: string; icon: React.ReactNode }[];
   className?: string;
 }) => {
-  const [open, setOpen] = useState(false);
   return (
-    <div className={cn("relative block md:hidden", className)}>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            layoutId="nav"
-            className="absolute bottom-full mb-2 inset-x-0 flex flex-col gap-2"
+    <div className={cn("block max-w-full md:hidden", className)}>
+      <div className="flex max-w-full flex-wrap justify-center gap-2 md:justify-start">
+        {items.map((item) => (
+          <div
+            key={item.title}
+            className="flex min-h-11 items-center gap-2 rounded-full border border-border bg-secondary/60 px-3 py-2"
+            title={item.title}
           >
-            {items.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                exit={{
-                  opacity: 0,
-                  y: 10,
-                  transition: {
-                    delay: idx * 0.05,
-                  },
-                }}
-                transition={{ delay: (items.length - 1 - idx) * 0.05 }}
-              >
-                <div
-                  key={item.title}
-                  className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center"
-                >
-                  <div className="h-4 w-4">{item.icon}</div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <span className="flex h-4 w-4 shrink-0 items-center justify-center">
+              {item.icon}
+            </span>
+            <span className="whitespace-nowrap text-xs text-foreground">
+              {item.title}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
@@ -91,7 +75,6 @@ const FloatingDockDesktop = ({
   const { reducedMotion } = usePerfProfile();
   let mouseX = useMotionValue(Infinity);
   const [showHint, setShowHint] = useState(true);
-  const timer = useRef<NodeJS.Timeout>(null);
   const controls = useAnimation();
   useEffect(() => {
     if (showHint && !reducedMotion) {
@@ -112,7 +95,6 @@ const FloatingDockDesktop = ({
     }
     return () => {
       controls.stop();
-      if (timer.current) clearInterval(timer.current);
     };
   }, [showHint, reducedMotion, controls]);
   return (

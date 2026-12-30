@@ -74,8 +74,8 @@ const ProjectCard = ({ project }: { project: Project }) => {
           <ResponsiveDialogTitle className="sr-only">{project.title}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription className="sr-only">{project.category}</ResponsiveDialogDescription>
           {/* Sticky header */}
-          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-8 py-5">
-            <div className="flex items-center justify-between gap-4">
+          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-0 py-5 md:px-8">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-4 min-w-0">
                 <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight truncate">
                   {project.title}
@@ -84,7 +84,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                   {project.category}
                 </span>
               </div>
-              <div className="shrink-0 flex items-center gap-4">
+              <div className="flex shrink-0 items-center gap-4">
                 {project.github && project.github !== "#" && (
                   <Link
                     href={project.github}
@@ -107,8 +107,8 @@ const ProjectCard = ({ project }: { project: Project }) => {
           </div>
 
           {/* Scrollable content */}
-          <ScrollArea className="flex-1" type="always" data-lenis-prevent>
-            <div className="px-8 py-8">
+          <ScrollArea className="md:flex-1" type="always" data-lenis-prevent>
+            <div className="px-0 py-8 md:px-8">
               {/* Tech stack */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}

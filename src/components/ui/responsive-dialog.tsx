@@ -22,7 +22,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
 
 interface ResponsiveDialogProps {
   children: React.ReactNode;
@@ -87,8 +87,18 @@ function ResponsiveDialogContent({
   }
 
   return (
-    <DrawerContent className={className}>
-      <ScrollArea className="max-h-[85vh] px-4 pb-4 overflow-y-auto!" data-lenis-prevent>{children}</ScrollArea>
+    <DrawerContent
+      className={cn(
+        "max-h-[calc(100dvh-1rem)] overflow-hidden",
+        className
+      )}
+    >
+      <div
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+        data-lenis-prevent
+      >
+        {children}
+      </div>
     </DrawerContent>
   );
 }
