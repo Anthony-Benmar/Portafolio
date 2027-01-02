@@ -8,8 +8,8 @@ const links: Link[] = [
   },
   {
     title: 'Sobre mí',
-    href: '/#about',
-    thumbnail: '/assets/nav-link-previews/landing-current.png'
+    href: '/about',
+    thumbnail: '/assets/nav-link-previews/about-current.png'
   },
   {
     title: 'Tech Stack',
