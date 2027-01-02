@@ -4,22 +4,22 @@ const links: Link[] = [
   {
     title: 'Inicio',
     href: '/',
-    thumbnail: '/assets/nav-link-previews/landing.png'
+    thumbnail: '/assets/nav-link-previews/landing-current.png'
   },
   {
     title: 'Sobre mí',
     href: '/#about',
-    thumbnail: '/assets/nav-link-previews/about.png'
+    thumbnail: '/assets/nav-link-previews/landing-current.png'
   },
   {
     title: 'Tech Stack',
     href: '/#skills',
-    thumbnail: '/assets/nav-link-previews/skills.png'
+    thumbnail: '/assets/nav-link-previews/skills-current.png'
   },
   {
     title: 'Proyectos',
     href: '/#projects',
-    thumbnail: '/assets/nav-link-previews/projects.png'
+    thumbnail: '/assets/nav-link-previews/projects-current.png'
   },
   // {
   //   title: 'Skills',
@@ -34,12 +34,12 @@ const links: Link[] = [
   {
     title: 'Blog',
     href: '/blogs',
-    thumbnail: '/assets/nav-link-previews/blog.png',
+    thumbnail: '/assets/nav-link-previews/blog-current.png',
   },
   {
     title: 'Contacto',
     href: '/#contact',
-    thumbnail: '/assets/nav-link-previews/contact.png'
+    thumbnail: '/assets/nav-link-previews/contact-current.png'
   }
 ];
 
